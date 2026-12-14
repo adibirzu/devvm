@@ -28,8 +28,10 @@ Updated: 2026-12-14 from `main` at `02902fbbae31a1b2a0ab9414138095bb44195117`. F
 ## Resume
 ```sh
 git clone https://github.com/adibirzu/devvm.git && cd devvm/oci-remote-dev
+python3 -m pip install -r requirements-test.txt    # pytest, black, ruff, pyyaml
 make check    # lint, shellcheck, security gate, ansible syntax check, tests (see oci-remote-dev/Makefile)
 ```
+- `make check` also needs `shellcheck` and `ansible-playbook` on the PATH; they are not in the requirements files, so install them separately.
 - Project README: `oci-remote-dev/README.md`. The Makefile is in `oci-remote-dev/`, not at the clone root.
 - CI workflows: none found.
 
