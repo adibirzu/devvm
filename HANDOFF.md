@@ -16,7 +16,7 @@ Updated: 2026-12-14 from `main` at `02902fbbae31a1b2a0ab9414138095bb44195117`. F
   - 90233b8 2026-09-12 feat(devport): add opt-in per-worktree preview-port broker (#10)
 
 ## Next
-1. unknown: no NEXT.md, STATUS.md or open PR found; the owner must state the next step here.
+1. unknown: no NEXT.md or open PR found. Read `oci-remote-dev/.memory-palace/OPEN-THREADS.md` first (it says to read it on reconnect and lists a next candidate) and `oci-remote-dev/.memory-palace/SESSION-LOG.md`; the owner must confirm the listed candidate is still current.
 
 ## Branch and PR
 - Base: `main` at `02902fbbae31a1b2a0ab9414138095bb44195117`.
@@ -26,7 +26,11 @@ Updated: 2026-12-14 from `main` at `02902fbbae31a1b2a0ab9414138095bb44195117`. F
   - #13 oci-remote-dev: APT repos hardcode arch=arm64 (breaks Helm/HashiCorp on x86_64) https://github.com/adibirzu/devvm/issues/13
 
 ## Resume
-- unknown: no package.json, Makefile, pyproject or check script found. Clone https://github.com/adibirzu/devvm.git and read the README.
+```sh
+git clone https://github.com/adibirzu/devvm.git && cd devvm/oci-remote-dev
+make check    # lint, shellcheck, security gate, ansible syntax check, tests (see oci-remote-dev/Makefile)
+```
+- Project README: `oci-remote-dev/README.md`. The Makefile is in `oci-remote-dev/`, not at the clone root.
 - CI workflows: none found.
 
 ## Do not repeat
@@ -39,4 +43,4 @@ Updated: 2026-12-14 from `main` at `02902fbbae31a1b2a0ab9414138095bb44195117`. F
 ## Pointers
 - Status owner: unknown.
 - Other state files present: `AGENTS.md`, `CLAUDE.md`.
-- Re-check with `python3 -I tools/hl-handoff-audit.py --check --repo .` from harness-library.
+- Re-check with `python3 -I <path to harness-library>/tools/hl-handoff-audit.py --check --repo <path to this checkout>`.
